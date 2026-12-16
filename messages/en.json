@@ -9,21 +9,41 @@
     "ml": "മലയാളം"
   },
   "Home": {
-    "tagline": "Collect • Trade • Recycle",
-    "subtitle": "Sell your scrap to verified shops near you.",
+    "eyebrow": "Kerala's scrap marketplace",
+    "title": "Sell your scrap to verified shops near you",
+    "subtitle": "Post what you have, get offers from local scrap shops, and talk on WhatsApp. Free for sellers.",
     "sellScrap": "Sell scrap",
-    "findShops": "Find shops"
+    "findShops": "Find shops near me",
+    "points": {
+      "verifiedTitle": "Verified shops",
+      "verifiedText": "Every shop is checked by our team.",
+      "pricesTitle": "Fair prices",
+      "pricesText": "Compare offers before you sell.",
+      "freeTitle": "Free for sellers",
+      "freeText": "No fees to list your scrap."
+    }
   },
-  "Login": {
-    "title": "Log in",
-    "description": "We'll email you a 6-digit code.",
-    "emailLabel": "Email",
-    "emailPlaceholder": "you@example.com",
-    "sendCode": "Send code"
+  "Nav": {
+    "main": "Main",
+    "menu": "Menu",
+    "menuDescription": "Site navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "findShops": "Find shops",
+    "sellScrap": "Sell scrap",
+    "forShops": "For shop owners",
+    "login": "Log in"
   },
-  "ApiStatus": {
-    "checking": "Checking server…",
-    "up": "Server and database are up",
-    "down": "Server unreachable"
+  "Footer": {
+    "tagline": "Collect • Trade • Recycle",
+    "about": "Re-Vanta connects people selling scrap with trusted local scrap shops and wholesalers across Kerala.",
+    "linksLabel": "Footer",
+    "rights": "All rights reserved."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "This page doesn't exist yet, or it has moved.",
+    "home": "Go to home"
   }
 }

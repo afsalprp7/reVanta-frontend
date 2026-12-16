@@ -1,55 +1,50 @@
-// Temporary component preview (F3–F5). Replaced by the real home page in F7.
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, BadgeCheck, IndianRupee, MapPin, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
-import { ApiStatus } from "@/components/api-status";
-import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import type { Locale } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 
-export default function Home({ params }: PageProps<"/[locale]">) {
-  const { locale } = use(params);
-  setRequestLocale(locale as Locale);
-  const t = useTranslations();
+const POINTS = [
+  { icon: BadgeCheck, title: "verifiedTitle", text: "verifiedText" },
+  { icon: IndianRupee, title: "pricesTitle", text: "pricesText" },
+  { icon: Sparkles, title: "freeTitle", text: "freeText" },
+] as const;
+
+export default function HomePage() {
+  const t = useTranslations("Home");
 
   return (
-    <main className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <ApiStatus />
-        <LanguageSwitcher />
-      </div>
-
-      <header className="space-y-3">
-        <p className="text-sm font-medium tracking-widest text-primary uppercase">{t("Home.tagline")}</p>
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Re-Vanta</h1>
-        <p className="text-lg text-muted-foreground">{t("Home.subtitle")}</p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Button size="lg">
-            {t("Home.sellScrap")} <ArrowRight data-icon="inline-end" />
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="max-w-3xl space-y-6 py-16 sm:py-24">
+        <p className="text-sm font-semibold tracking-widest text-primary uppercase">{t("eyebrow")}</p>
+        <h1 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          {t("title")}
+        </h1>
+        <p className="max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">{t("subtitle")}</p>
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+          <Button asChild size="lg">
+            <Link href="/sell">
+              {t("sellScrap")} <ArrowRight data-icon="inline-end" />
+            </Link>
           </Button>
-          <Button size="lg" variant="outline">
-            <MapPin data-icon="inline-start" /> {t("Home.findShops")}
+          <Button asChild size="lg" variant="outline">
+            <Link href="/shops">
+              <MapPin data-icon="inline-start" /> {t("findShops")}
+            </Link>
           </Button>
         </div>
-      </header>
+      </section>
 
-      <Card className="max-w-md">
-        <CardHeader>
-          <CardTitle>{t("Login.title")}</CardTitle>
-          <CardDescription>{t("Login.description")}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <Label htmlFor="email">{t("Login.emailLabel")}</Label>
-          <Input id="email" type="email" placeholder={t("Login.emailPlaceholder")} autoComplete="email" />
-        </CardContent>
-        <CardFooter>
-          <Button className="w-full">{t("Login.sendCode")}</Button>
-        </CardFooter>
-      </Card>
-    </main>
+      <section className="grid gap-4 pb-20 sm:grid-cols-3">
+        {POINTS.map(({ icon: Icon, title, text }) => (
+          <div key={title} className="rounded-xl border bg-card p-5">
+            <span className="mb-3 inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
+              <Icon className="size-5" aria-hidden />
+            </span>
+            <h2 className="font-semibold">{t(`points.${title}`)}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t(`points.${text}`)}</p>
+          </div>
+        ))}
+      </section>
+    </div>
   );
 }
