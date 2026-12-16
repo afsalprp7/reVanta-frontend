@@ -1,1 +1,93 @@
 @import "tailwindcss";
+
+/*
+ * Re-Vanta theme — colours taken from the logo.
+ * Components use the semantic names (bg-primary, text-muted-foreground …),
+ * never raw hex, so the whole look can be changed here in one place.
+ * Variable names follow shadcn/ui conventions so its components fit in (F4).
+ *
+ * Contrast on the cream background (WCAG AA needs 4.5:1 for text):
+ *   foreground 14.2 · primary 7.8 · muted-foreground 5.9 · destructive 6.2
+ *   leaf (#7CB040) is 2.4 → decoration / fills only, never text on cream.
+ */
+:root {
+  --background: #fcf8eb;          /* logo cream */
+  --foreground: #102c18;          /* logo deep green, used as "ink" */
+
+  --card: #ffffff;
+  --card-foreground: #102c18;
+  --popover: #ffffff;
+  --popover-foreground: #102c18;
+
+  --primary: #1f5a24;             /* logo mid green: buttons, links */
+  --primary-hover: #17461b;
+  --primary-foreground: #fcf8eb;
+
+  --secondary: #eef3e4;           /* pale green tint: secondary buttons, chips */
+  --secondary-foreground: #1f5a24;
+
+  --accent: #7cb040;              /* logo leaf green: highlights, badges (dark text on it) */
+  --accent-foreground: #102c18;
+
+  --muted: #f3efe0;
+  --muted-foreground: #56635a;
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+
+  --border: #e4e2d4;
+  --input: #d9d7c8;
+  --ring: #1f5a24;
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Latin font first; Malayalam letters fall through to Noto Sans Malayalam. */
+  --font-sans: var(--font-jakarta), var(--font-malayalam), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+}
