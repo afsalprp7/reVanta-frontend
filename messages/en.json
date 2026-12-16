@@ -20,5 +20,10 @@
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "sendCode": "Send code"
+  },
+  "ApiStatus": {
+    "checking": "Checking server…",
+    "up": "Server and database are up",
+    "down": "Server unreachable"
   }
 }

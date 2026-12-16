@@ -3,6 +3,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
+import { ApiStatus } from "@/components/api-status";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +18,10 @@ export default function Home({ params }: PageProps<"/[locale]">) {
 
   return (
     <main className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6">
-      <LanguageSwitcher className="justify-end" />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <ApiStatus />
+        <LanguageSwitcher />
+      </div>
 
       <header className="space-y-3">
         <p className="text-sm font-medium tracking-widest text-primary uppercase">{t("Home.tagline")}</p>
