@@ -108,5 +108,50 @@
       "network": "Could not reach the server. Check your connection.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "WhoIsItFor": {
+    "title": "Made for everyone in the scrap trade",
+    "subtitle": "Whether you're clearing out your home or running a scrap business, Re-Vanta makes it simple.",
+    "comingSoon": "Coming soon",
+    "sellers": {
+      "title": "For people selling scrap",
+      "text": "Homes, offices and small businesses.",
+      "point1": "Post your scrap in a minute, with a photo",
+      "point2": "Get offers from verified shops near you",
+      "point3": "Free to use, no hidden fees",
+      "button": "Sell scrap"
+    },
+    "shops": {
+      "title": "For scrap shops",
+      "text": "Local aakri shops and collectors.",
+      "point1": "Find scrap from people near your shop",
+      "point2": "A shop profile that customers can trust",
+      "point3": "Simple tools to grow your business",
+      "button": "Learn more"
+    },
+    "wholesalers": {
+      "title": "For wholesalers",
+      "text": "Godowns and bulk scrap traders.",
+      "point1": "Connect with local scrap shops in your area",
+      "point2": "Buy sorted scrap in larger quantities",
+      "point3": "Fewer middlemen, better deals",
+      "button": "Learn more"
+    }
+  },
+  "HowItWorks": {
+    "title": "How it works",
+    "subtitle": "Selling your scrap takes three simple steps.",
+    "step1": {
+      "title": "Post your scrap",
+      "text": "Add a photo, the type of scrap and roughly how much you have."
+    },
+    "step2": {
+      "title": "Get offers",
+      "text": "Verified shops near you see your post and send you their price."
+    },
+    "step3": {
+      "title": "Sell and get paid",
+      "text": "Pick the best offer, talk on WhatsApp, and the shop picks it up."
+    }
   }
 }

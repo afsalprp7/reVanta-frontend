@@ -1,5 +1,7 @@
 import { ArrowRight, BadgeCheck, IndianRupee, MapPin, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { WhoIsItFor } from "@/components/home/who-is-it-for";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
@@ -34,7 +36,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-4 pb-20 sm:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-3">
         {POINTS.map(({ icon: Icon, title, text }) => (
           <div key={title} className="rounded-xl border bg-card p-5">
             <span className="mb-3 inline-flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
@@ -45,6 +47,12 @@ export default function HomePage() {
           </div>
         ))}
       </section>
+
+      <WhoIsItFor />
+
+      <div className="pb-20">
+        <HowItWorks />
+      </div>
     </div>
   );
 }
