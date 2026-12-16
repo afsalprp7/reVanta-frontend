@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "Re-Vanta — Sell scrap to verified shops near you",
+    "description": "Sell your scrap to verified shops near you."
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "ml": "മലയാളം"
+  },
+  "Home": {
+    "tagline": "Collect • Trade • Recycle",
+    "subtitle": "Sell your scrap to verified shops near you.",
+    "sellScrap": "Sell scrap",
+    "findShops": "Find shops"
+  },
+  "Login": {
+    "title": "Log in",
+    "description": "We'll email you a 6-digit code.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code"
+  }
+}

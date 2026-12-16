@@ -105,3 +105,12 @@
     @apply bg-accent text-accent-foreground;
   }
 }
+
+/*
+ * Malayalam: never add letter-spacing — it splits conjunct letters (ക്ക, ന്ന …).
+ * Kept outside any @layer on purpose: un-layered CSS beats Tailwind utilities,
+ * so this wins over tracking-* classes on every page in Malayalam.
+ */
+:lang(ml) {
+  letter-spacing: normal;
+}
