@@ -34,7 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Metadata" });
   return {
-    title: t("title"),
+    // Pages set a short title ("Log in"); the template adds the brand.
+    title: { default: t("title"), template: "%s · Re-Vanta" },
     description: t("description"),
   };
 }

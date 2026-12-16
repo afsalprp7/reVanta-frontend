@@ -45,5 +45,32 @@
     "title": "Page not found",
     "description": "This page doesn't exist yet, or it has moved.",
     "home": "Go to home"
+  },
+  "Login": {
+    "metaTitle": "Log in",
+    "title": "Log in or create account",
+    "subtitle": "No password needed. We'll email you a 6‑digit code.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code",
+    "sending": "Sending…",
+    "codeTitle": "Check your email",
+    "codeSent": "We sent a 6‑digit code to <b>{email}</b>",
+    "changeEmail": "Change email",
+    "codeLabel": "6‑digit code",
+    "verify": "Verify",
+    "verifying": "Verifying…",
+    "resendIn": "Resend code in {seconds}s",
+    "resend": "Resend code",
+    "resent": "A new code has been sent.",
+    "spamHint": "Can't find it? Check your spam folder.",
+    "errors": {
+      "invalidEmail": "Enter a valid email address.",
+      "invalidCode": "That code is wrong or has expired. Try again or get a new code.",
+      "tooMany": "Too many attempts. Please wait a few minutes and try again.",
+      "suspended": "This account has been suspended. Please contact support.",
+      "network": "Could not reach the server. Check your connection.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

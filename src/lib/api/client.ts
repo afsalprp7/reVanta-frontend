@@ -38,7 +38,39 @@ const buildUrl = (path: string, query?: RequestOptions["query"]): string => {
   return url.toString();
 };
 
+/** These never trigger a refresh-and-retry (that would loop, or hide a wrong code). /auth/me does. */
+const isAuthPath = (path: string) =>
+  path.startsWith("/auth/otp/") || path === "/auth/refresh" || path.startsWith("/auth/logout");
+
+/** Errors that mean "your 15-minute access cookie is gone or old", fixable by a refresh. */
+const isSessionExpired = (error: unknown) =>
+  error instanceof ApiError && error.status === 401 && (error.code === "TOKEN_EXPIRED" || error.code === "UNAUTHORIZED");
+
+// One refresh at a time: if 5 requests expire together, they all wait for the same refresh.
+let refreshing: Promise<boolean> | null = null;
+
+const refreshSession = (): Promise<boolean> => {
+  refreshing ??= send<unknown>("POST", "/auth/refresh")
+    .then(() => true)
+    .catch(() => false)
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
+};
+
 async function request<T>(method: Method, path: string, options: RequestOptions = {}): Promise<T> {
+  try {
+    return await send<T>(method, path, options);
+  } catch (error) {
+    if (isAuthPath(path) || !isSessionExpired(error)) throw error;
+    // Refresh once, then retry once. If refresh fails the user is logged out: rethrow the original 401.
+    if (!(await refreshSession())) throw error;
+    return send<T>(method, path, options);
+  }
+}
+
+async function send<T>(method: Method, path: string, options: RequestOptions = {}): Promise<T> {
   const { body, query, signal, timeoutMs = DEFAULT_TIMEOUT_MS } = options;
 
   // Timeout + caller cancellation, written by hand instead of AbortSignal.any()
@@ -56,7 +88,7 @@ async function request<T>(method: Method, path: string, options: RequestOptions 
   try {
     response = await fetch(buildUrl(path, query), {
       method,
-      // Send/receive the httpOnly auth cookies (set by the backend in Step 2).
+      // Send/receive the httpOnly auth cookies set by the backend.
       credentials: "include",
       headers: {
         Accept: "application/json",
@@ -93,7 +125,7 @@ async function request<T>(method: Method, path: string, options: RequestOptions 
 /**
  * The only way the frontend talks to the backend.
  *   const shops = await api.get<Shop[]>("/shops/nearby", { query: { lat, lng } });
- * Step 2 adds: on 401 TOKEN_EXPIRED → call /auth/refresh once, then retry.
+ * When the 15-minute login cookie has expired, it refreshes the session once and retries.
  */
 export const api = {
   get: <T>(path: string, options?: Omit<RequestOptions, "body">) => request<T>("GET", path, options),
