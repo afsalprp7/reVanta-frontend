@@ -1,10 +1,8 @@
 import { useTranslations } from "next-intl";
+import { AccountButtons } from "@/components/auth/account-buttons";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
-import { LOGIN_HREF } from "./nav-items";
 import { NavLinks } from "./nav-links";
 
 export function SiteHeader() {
@@ -21,9 +19,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher className="hidden md:flex" />
-          <Button asChild variant="outline" className="hidden md:inline-flex">
-            <Link href={LOGIN_HREF}>{t("login")}</Link>
-          </Button>
+          <AccountButtons className="hidden md:flex" />
           <MobileMenu />
         </div>
       </div>

@@ -15,6 +15,9 @@ export interface SessionData {
   needsOnboarding: boolean;
 }
 
+/** The 3 choices on the welcome screen. */
+export type WelcomeChoice = "SELL" | "LOCAL_SHOP" | "WHOLESALER";
+
 /** React Query key for the logged-in user. */
 export const ME_QUERY_KEY = ["auth", "me"] as const;
 
@@ -23,4 +26,6 @@ export const authApi = {
   verifyCode: (email: string, code: string) => api.post<SessionData>("/auth/otp/verify", { email, code }),
   me: (signal?: AbortSignal) => api.get<SessionData>("/auth/me", { signal }),
   logout: () => api.post<void>("/auth/logout"),
+  saveWelcome: (name: string, intent: WelcomeChoice) =>
+    api.patch<SessionData>("/users/me/onboarding", { name, intent }),
 };

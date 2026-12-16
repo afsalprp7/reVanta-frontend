@@ -12,6 +12,8 @@ export function safeRedirectPath(next: string | null | undefined, fallback = "/"
   try {
     const url = new URL(next, "https://placeholder.invalid");
     if (url.origin !== "https://placeholder.invalid") return fallback;
+    // Going "back" to the login or welcome page would just bounce in a loop.
+    if (url.pathname === "/login" || url.pathname === "/welcome") return fallback;
     return url.pathname + url.search + url.hash;
   } catch {
     return fallback;

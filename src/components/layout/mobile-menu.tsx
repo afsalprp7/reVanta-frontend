@@ -3,12 +3,13 @@
 import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { AccountButtons } from "@/components/auth/account-buttons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { LOGIN_HREF, NAV_ITEMS } from "./nav-items";
+import { NAV_ITEMS } from "./nav-items";
 
 /** Phone/tablet menu: slides in from the right. Hidden on desktop (md+). */
 export function MobileMenu() {
@@ -51,11 +52,7 @@ export function MobileMenu() {
         </nav>
 
         <div className="mt-auto space-y-4 border-t p-5">
-          <Button asChild size="lg" className="w-full">
-            <Link href={LOGIN_HREF} onClick={close}>
-              {t("login")}
-            </Link>
-          </Button>
+          <AccountButtons stacked onClick={close} />
           <LanguageSwitcher className="justify-center" />
         </div>
       </SheetContent>

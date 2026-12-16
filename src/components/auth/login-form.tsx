@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
+import { useUser } from "@/hooks/use-user";
 import { useRouter } from "@/i18n/navigation";
 import { authApi, ME_QUERY_KEY } from "@/lib/api/auth";
 import { ApiError } from "@/lib/api/client";
@@ -56,6 +57,21 @@ export function LoginForm() {
   const [notice, setNotice] = useState<"resent" | null>(null);
   const [cooldown, setCooldown] = useState(0);
   const emailRef = useRef<HTMLInputElement>(null);
+  const { isLoggedIn, needsWelcome } = useUser();
+  const goNext = safeRedirectPath(searchParams.get("next"));
+
+  // Logged in (just now, or already before opening this page)? Leave the login page.
+  // New users see the welcome screen first.
+  useEffect(() => {
+    if (!isLoggedIn) {
+      return;
+    }
+    if (needsWelcome) {
+      router.replace(`/welcome?next=${encodeURIComponent(goNext)}`);
+    } else {
+      router.replace(goNext);
+    }
+  }, [isLoggedIn, needsWelcome, goNext, router]);
 
   // Resend countdown, one tick per second.
   useEffect(() => {
@@ -78,10 +94,8 @@ export function LoginForm() {
   const verifyCode = useMutation({
     mutationFn: (value: string) => authApi.verifyCode(email, value),
     onSuccess: (session) => {
+      // Saving the user makes isLoggedIn true, and the effect above moves on.
       queryClient.setQueryData(ME_QUERY_KEY, session);
-      // F9 sends new users (needsOnboarding) to the welcome screen first.
-      router.replace(safeRedirectPath(searchParams.get("next")));
-      router.refresh();
     },
     onError: (err) => {
       setCode("");

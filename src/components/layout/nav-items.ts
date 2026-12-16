@@ -4,5 +4,3 @@ export const NAV_ITEMS = [
   { href: "/sell", key: "sellScrap" },
   { href: "/join", key: "forShops" },
 ] as const;
-
-export const LOGIN_HREF = "/login";

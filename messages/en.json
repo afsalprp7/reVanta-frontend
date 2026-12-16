@@ -32,8 +32,7 @@
     "skipToContent": "Skip to content",
     "findShops": "Find shops",
     "sellScrap": "Sell scrap",
-    "forShops": "For shop owners",
-    "login": "Log in"
+    "forShops": "For shop owners"
   },
   "Footer": {
     "tagline": "Collect • Trade • Recycle",
@@ -69,6 +68,43 @@
       "invalidCode": "That code is wrong or has expired. Try again or get a new code.",
       "tooMany": "Too many attempts. Please wait a few minutes and try again.",
       "suspended": "This account has been suspended. Please contact support.",
+      "network": "Could not reach the server. Check your connection.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "Account": {
+    "login": "Log in",
+    "logout": "Log out",
+    "loggingOut": "Logging out…",
+    "loading": "Loading…"
+  },
+  "Welcome": {
+    "metaTitle": "Welcome",
+    "title": "Welcome! One last step",
+    "subtitle": "Tell us a little about you.",
+    "nameLabel": "Your name",
+    "namePlaceholder": "e.g. Ravi Kumar",
+    "choiceLabel": "What do you want to do?",
+    "choices": {
+      "SELL": {
+        "title": "Sell my scrap",
+        "text": "Post your scrap and get offers from shops near you."
+      },
+      "LOCAL_SHOP": {
+        "title": "I run a scrap shop",
+        "text": "Buy scrap from people near your shop."
+      },
+      "WHOLESALER": {
+        "title": "I'm a wholesaler",
+        "text": "Buy bulk lots from local scrap shops."
+      }
+    },
+    "continue": "Continue",
+    "saving": "Saving…",
+    "errors": {
+      "nameShort": "Please enter your name (at least 2 letters).",
+      "nameInvalid": "Your name has characters we can't accept.",
+      "choice": "Please choose one option.",
       "network": "Could not reach the server. Check your connection.",
       "generic": "Something went wrong. Please try again."
     }
