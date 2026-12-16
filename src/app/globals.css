@@ -1,4 +1,10 @@
 @import "tailwindcss";
+@import "tw-animate-css";      /* enter/exit animations used by shadcn components */
+@import "shadcn/tailwind.css";  /* shadcn helper variants (data-open, data-disabled …) */
+
+/* Dark mode only via a .dark class. We ship light only; without this line, phones in
+   dark mode would apply the components' dark: styles over our light colours. */
+@custom-variant dark (&:is(.dark *));
 
 /*
  * Re-Vanta theme — colours taken from the logo.
@@ -68,9 +74,13 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 
   /* Latin font first; Malayalam letters fall through to Noto Sans Malayalam. */
   --font-sans: var(--font-jakarta), var(--font-malayalam), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
 }
 
 @layer base {
@@ -86,6 +96,10 @@
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
   ::selection {
     @apply bg-accent text-accent-foreground;

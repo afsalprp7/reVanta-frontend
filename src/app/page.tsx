@@ -1,4 +1,10 @@
-// Temporary theme preview (F3). Replaced by the real home page in F7.
+// Temporary component preview (F3/F4). Replaced by the real home page in F7.
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
 const swatches = [
   { name: "background", className: "bg-background text-foreground border" },
   { name: "primary", className: "bg-primary text-primary-foreground" },
@@ -26,17 +32,34 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="flex flex-wrap gap-3">
-        <button className="rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover">
-          Primary button
-        </button>
-        <button className="rounded-md bg-secondary px-5 py-2.5 font-semibold text-secondary-foreground">
-          Secondary
-        </button>
-        <a href="#" className="self-center font-semibold text-primary underline-offset-4 hover:underline">
-          A link
-        </a>
+      <section className="flex flex-wrap items-center gap-3">
+        <Button size="lg">
+          Sell scrap <ArrowRight data-icon="inline-end" />
+        </Button>
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="destructive">Delete</Button>
+        <Button variant="link">Link</Button>
+        <Button size="icon" variant="outline" aria-label="Chat on WhatsApp">
+          <MessageCircle />
+        </Button>
       </section>
+
+      <Card className="max-w-md">
+        <CardHeader>
+          <CardTitle>Log in</CardTitle>
+          <CardDescription>We&apos;ll email you a 6-digit code.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" type="email" placeholder="you@example.com" autoComplete="email" />
+        </CardContent>
+        <CardFooter>
+          <Button className="w-full">Send code</Button>
+        </CardFooter>
+      </Card>
     </main>
   );
 }
