@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Noto_Sans_Malayalam, Plus_Jakarta_Sans } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { locale as rootLocale } from "next/root-params";
@@ -9,20 +8,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Providers } from "@/components/providers";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
-
-// next/font downloads the fonts at build time and serves them from our own
-// domain: no request to Google from the user's browser, and no layout shift.
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const malayalam = Noto_Sans_Malayalam({
-  subsets: ["malayalam"],
-  variable: "--font-malayalam",
-  display: "swap",
-});
+import { fontClasses } from "@/lib/fonts";
 
 // Pre-build both language versions of every page.
 export function generateStaticParams() {
@@ -54,7 +40,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const t = await getTranslations({ locale, namespace: "Nav" });
 
   return (
-    <html lang={locale} className={`${jakarta.variable} ${malayalam.variable}`}>
+    <html lang={locale} className={fontClasses}>
       <body className="flex min-h-dvh flex-col">
         {/* Keyboard users can jump past the header straight to the page content. */}
         <a

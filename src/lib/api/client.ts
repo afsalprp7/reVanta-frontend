@@ -38,9 +38,15 @@ const buildUrl = (path: string, query?: RequestOptions["query"]): string => {
   return url.toString();
 };
 
-/** These never trigger a refresh-and-retry (that would loop, or hide a wrong code). /auth/me does. */
+/**
+ * These never trigger a refresh-and-retry (that would loop, or hide a wrong code). /auth/me does.
+ * Admin calls never do either: admins have their own login, not the user one.
+ */
 const isAuthPath = (path: string) =>
-  path.startsWith("/auth/otp/") || path === "/auth/refresh" || path.startsWith("/auth/logout");
+  path.startsWith("/auth/otp/") ||
+  path === "/auth/refresh" ||
+  path.startsWith("/auth/logout") ||
+  path.startsWith("/admin/");
 
 /** Errors that mean "your 15-minute access cookie is gone or old", fixable by a refresh. */
 const isSessionExpired = (error: unknown) =>
