@@ -16,7 +16,7 @@ interface AccountButtonsProps {
   className?: string;
 }
 
-/** Shows "Log in" when logged out, or the user's name + "Log out" when logged in. */
+/** Shows "Log in" when logged out, or the user's name (link to My profile) + "Log out" when logged in. */
 export function AccountButtons({ stacked = false, onClick, className }: AccountButtonsProps) {
   const t = useTranslations("Account");
   const { user, isLoading, isLoggedIn } = useUser();
@@ -46,10 +46,17 @@ export function AccountButtons({ stacked = false, onClick, className }: AccountB
 
   return (
     <div className={cn(stacked ? "flex flex-col gap-3" : "flex items-center gap-2", className)}>
-      <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
+      {/* The name is a link to "My profile". */}
+      <Link
+        href="/profile"
+        onClick={onClick}
+        title={t("profile")}
+        className="flex min-w-0 items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium underline-offset-4 hover:underline"
+      >
         <CircleUser className="size-5 shrink-0 text-primary" aria-hidden />
         <span className="truncate sm:max-w-40">{user.name || user.email}</span>
-      </span>
+        <span className="sr-only">({t("profile")})</span>
+      </Link>
       <Button variant="outline" size={stacked ? "lg" : "default"} onClick={handleLogout} disabled={logout.isPending}>
         {logout.isPending ? t("loggingOut") : t("logout")}
       </Button>

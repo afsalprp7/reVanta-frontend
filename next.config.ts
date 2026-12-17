@@ -8,7 +8,7 @@ const apiOrigin = new URL(env.NEXT_PUBLIC_API_URL).origin;
 /**
  * Content Security Policy: the browser only loads scripts, styles, images and
  * API calls from the places listed here. Add origins only when a feature needs them
- * (Cloudinary, map tiles and Razorpay come in later steps).
+ * (Cloudinary and Razorpay come in later steps).
  *
  * 'unsafe-inline' for scripts is needed for Next.js's inline bootstrap scripts on
  * static pages. A stricter nonce-based CSP can replace it later (it makes every page dynamic).
@@ -17,9 +17,11 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  // Map pictures (tiles) come from OpenStreetMap.
+  "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",
-  `connect-src 'self' ${apiOrigin}${isDev ? " ws://localhost:*" : ""}`,
+  // Place search on the map uses OpenStreetMap (nominatim).
+  `connect-src 'self' ${apiOrigin} https://nominatim.openstreetmap.org${isDev ? " ws://localhost:*" : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -40,6 +42,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Hide the floating "N" button in development (errors still show when something breaks).
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

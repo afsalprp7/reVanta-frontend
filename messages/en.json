@@ -76,7 +76,8 @@
     "login": "Log in",
     "logout": "Log out",
     "loggingOut": "Logging out…",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "profile": "My profile"
   },
   "Welcome": {
     "metaTitle": "Welcome",
@@ -153,5 +154,82 @@
       "title": "Sell and get paid",
       "text": "Pick the best offer, talk on WhatsApp, and the shop picks it up."
     }
+  },
+  "Profile": {
+    "metaTitle": "My profile",
+    "title": "My profile",
+    "subtitle": "Keep your details up to date so shops near you can reach you.",
+    "loading": "Loading…",
+    "tryAgain": "Try again",
+    "phone": {
+      "label": "Mobile number",
+      "help": "Shops will use this to call you about your scrap."
+    },
+    "whatsapp": "Shops can message me on WhatsApp",
+    "district": {
+      "label": "District",
+      "choose": "Choose your district"
+    },
+    "location": {
+      "label": "Your location",
+      "help": "Search for your place, use your current location, or tap the map.",
+      "useMine": "Use my location",
+      "finding": "Finding you…",
+      "mapLabel": "Map. Tap to set your location.",
+      "set": "Location set",
+      "hint": "No location set yet.",
+      "errors": {
+        "denied": "Location permission is off. Tap the map instead, or allow location in your browser.",
+        "outside": "That place is outside Kerala. Please choose a place in Kerala.",
+        "failed": "Could not find your location. Tap the map instead.",
+        "notFound": "No place found with that name in Kerala. Try a nearby town or landmark.",
+        "searchFailed": "Search is not working right now. Tap the map instead."
+      },
+      "searchLabel": "Search for a place",
+      "searchPlaceholder": "Search a place, e.g. Kottakkal bus stand",
+      "search": "Search",
+      "results": "Places found",
+      "findingName": "Finding the place name…"
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "errors": {
+      "phone": "Enter a valid 10-digit mobile number.",
+      "network": "Could not reach the server. Check your connection.",
+      "generic": "Something went wrong. Please try again.",
+      "loadFailed": "Could not load your profile."
+    },
+    "checklist": {
+      "title": "Profile checklist",
+      "done": "{count} of 3 done",
+      "isDone": "done",
+      "notDone": "not done yet"
+    },
+    "contact": {
+      "title": "Contact details",
+      "text": "How shops can reach you."
+    },
+    "whatsappTitle": "WhatsApp",
+    "saveBar": {
+      "idle": "Your changes are saved when you press Save.",
+      "unsaved": "You have unsaved changes.",
+      "saved": "All changes saved."
+    }
+  },
+  "Districts": {
+    "Thiruvananthapuram": "Thiruvananthapuram",
+    "Kollam": "Kollam",
+    "Pathanamthitta": "Pathanamthitta",
+    "Alappuzha": "Alappuzha",
+    "Kottayam": "Kottayam",
+    "Idukki": "Idukki",
+    "Ernakulam": "Ernakulam",
+    "Thrissur": "Thrissur",
+    "Palakkad": "Palakkad",
+    "Malappuram": "Malappuram",
+    "Kozhikode": "Kozhikode",
+    "Wayanad": "Wayanad",
+    "Kannur": "Kannur",
+    "Kasaragod": "Kasaragod"
   }
 }
