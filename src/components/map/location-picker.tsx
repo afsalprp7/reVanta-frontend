@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { MapPoint } from "@/lib/api/profile";
 import { isInsideKerala } from "@/lib/kerala";
 import { findPlaceName, searchPlaces, type FoundPlace } from "@/lib/place-search";
+import { cn } from "@/lib/utils";
 
 // The map only works in the browser, so it is not rendered on the server.
 // A grey box shows while it loads.
@@ -27,14 +28,16 @@ interface LocationPickerProps {
    * a moment later it is called again with the name (once we have looked it up).
    */
   onChange: (point: MapPoint, placeName: string | null) => void;
+  /** Height of the map. Default: medium on phones, tall on computers. */
+  mapHeight?: string;
 }
 
 /**
  * A big map with a search bar on top and a "Use my location" button.
  * Tap the map or drag the pin to change the place.
  */
-export function LocationPicker({ point, placeName, onChange }: LocationPickerProps) {
-  const t = useTranslations("Profile.location");
+export function LocationPicker({ point, placeName, onChange, mapHeight = "h-[26rem] sm:h-[30rem] lg:h-[36rem]" }: LocationPickerProps) {
+  const t = useTranslations("MapPicker");
   const locale = useLocale();
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState<LocateError | null>(null);
@@ -191,7 +194,7 @@ export function LocationPicker({ point, placeName, onChange }: LocationPickerPro
   return (
     <div>
       {/* "isolate" keeps the map's layers inside this box (so they never cover the header or save bar). */}
-      <div className="relative isolate h-[26rem] sm:h-[30rem] lg:h-[36rem]">
+      <div className={cn("relative isolate", mapHeight)}>
         <LocationMap point={point} onPick={pick} flyKey={flyKey} label={t("mapLabel")} />
 
         {/* Search bar, floating on top of the map */}

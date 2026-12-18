@@ -20,7 +20,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           hrefLang={locale}
           aria-current={locale === current ? "true" : undefined}
           className={cn(
-            "rounded-md px-2.5 py-1.5 font-medium transition-colors",
+            "whitespace-nowrap rounded-md px-2.5 py-1.5 font-medium transition-colors",
             locale === current
               ? "bg-secondary text-secondary-foreground"
               : "text-muted-foreground hover:text-foreground",

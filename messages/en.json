@@ -77,7 +77,9 @@
     "logout": "Log out",
     "loggingOut": "Logging out…",
     "loading": "Loading…",
-    "profile": "My profile"
+    "profile": "My profile",
+    "myShop": "My shop",
+    "menu": "Account menu"
   },
   "Welcome": {
     "metaTitle": "Welcome",
@@ -159,45 +161,17 @@
     "metaTitle": "My profile",
     "title": "My profile",
     "subtitle": "Keep your details up to date so shops near you can reach you.",
-    "loading": "Loading…",
-    "tryAgain": "Try again",
     "phone": {
       "label": "Mobile number",
       "help": "Shops will use this to call you about your scrap."
     },
     "whatsapp": "Shops can message me on WhatsApp",
-    "district": {
-      "label": "District",
-      "choose": "Choose your district"
-    },
     "location": {
       "label": "Your location",
-      "help": "Search for your place, use your current location, or tap the map.",
-      "useMine": "Use my location",
-      "finding": "Finding you…",
-      "mapLabel": "Map. Tap to set your location.",
-      "set": "Location set",
-      "hint": "No location set yet.",
-      "errors": {
-        "denied": "Location permission is off. Tap the map instead, or allow location in your browser.",
-        "outside": "That place is outside Kerala. Please choose a place in Kerala.",
-        "failed": "Could not find your location. Tap the map instead.",
-        "notFound": "No place found with that name in Kerala. Try a nearby town or landmark.",
-        "searchFailed": "Search is not working right now. Tap the map instead."
-      },
-      "searchLabel": "Search for a place",
-      "searchPlaceholder": "Search a place, e.g. Kottakkal bus stand",
-      "search": "Search",
-      "results": "Places found",
-      "findingName": "Finding the place name…"
+      "help": "Search for your place, use your current location, or tap the map."
     },
-    "save": "Save",
-    "saving": "Saving…",
     "errors": {
-      "phone": "Enter a valid 10-digit mobile number.",
-      "network": "Could not reach the server. Check your connection.",
-      "generic": "Something went wrong. Please try again.",
-      "loadFailed": "Could not load your profile."
+      "phone": "Enter a valid 10-digit mobile number."
     },
     "checklist": {
       "title": "Profile checklist",
@@ -209,12 +183,46 @@
       "title": "Contact details",
       "text": "How shops can reach you."
     },
-    "whatsappTitle": "WhatsApp",
+    "whatsappTitle": "WhatsApp"
+  },
+  "Form": {
+    "save": "Save",
+    "saving": "Saving…",
     "saveBar": {
       "idle": "Your changes are saved when you press Save.",
       "unsaved": "You have unsaved changes.",
       "saved": "All changes saved."
+    },
+    "loading": "Loading…",
+    "tryAgain": "Try again",
+    "errors": {
+      "network": "Could not reach the server. Check your connection.",
+      "generic": "Something went wrong. Please try again.",
+      "loadFailed": "Could not load this page."
+    },
+    "district": {
+      "label": "District",
+      "choose": "Choose your district"
     }
+  },
+  "MapPicker": {
+    "useMine": "Use my location",
+    "finding": "Finding you…",
+    "mapLabel": "Map. Tap to set your location.",
+    "set": "Location set",
+    "hint": "No location set yet.",
+    "errors": {
+      "denied": "Location permission is off. Tap the map instead, or allow location in your browser.",
+      "outside": "That place is outside Kerala. Please choose a place in Kerala.",
+      "failed": "Could not find your location. Tap the map instead.",
+      "notFound": "No place found with that name in Kerala. Try a nearby town or landmark.",
+      "searchFailed": "Search is not working right now. Tap the map instead."
+    },
+    "searchLabel": "Search for a place",
+    "searchPlaceholder": "Search a place, e.g. Kottakkal bus stand",
+    "search": "Search",
+    "results": "Places found",
+    "findingName": "Finding the place name…"
   },
   "Districts": {
     "Thiruvananthapuram": "Thiruvananthapuram",
@@ -231,5 +239,83 @@
     "Wayanad": "Wayanad",
     "Kannur": "Kannur",
     "Kasaragod": "Kasaragod"
+  },
+  "Shop": {
+    "metaTitle": "My shop",
+    "title": "My shop",
+    "subtitle": "Your shop details, location, and the materials you buy.",
+    "types": {
+      "LOCAL_SHOP": "Local scrap shop",
+      "WHOLESALER": "Wholesaler"
+    },
+    "status": {
+      "newTitle": "Set up your shop",
+      "steps": [
+        "Fill in your shop details and what you buy",
+        "Our team checks your shop",
+        "Households nearby can find you"
+      ],
+      "verified": "Verified",
+      "verifiedText": "Households nearby can see your shop.",
+      "pending": "Waiting for check",
+      "pendingText": "Our team will check your shop soon. Until then, households can't see it."
+    },
+    "checklist": {
+      "title": "Shop checklist",
+      "done": "{count} of 4 done",
+      "nameAddress": "Name and address",
+      "location": "Location on map",
+      "materials": "Materials you buy"
+    },
+    "details": {
+      "title": "Shop details",
+      "text": "How your shop appears to households.",
+      "name": "Shop name",
+      "namePlaceholder": "e.g. Kottakkal Scrap Traders",
+      "address": "Address",
+      "addressPlaceholder": "Building, street, landmark",
+      "recheckNote": "Changing the name, address, district or location sends your shop for a new check."
+    },
+    "service": {
+      "title": "Service",
+      "text": "How you work with households.",
+      "radius": "Collection area",
+      "radiusValue": "Up to {km} km from your shop",
+      "vehicleTitle": "I have a vehicle for pickups",
+      "vehicleText": "Households will see that you can collect from their home.",
+      "phoneTitle": "Show my phone number",
+      "phoneText": "Households can call or WhatsApp you directly."
+    },
+    "location": {
+      "title": "Shop location",
+      "text": "Put the pin on your shop, so households nearby can find it."
+    },
+    "materials": {
+      "title": "Materials and prices",
+      "text": "Tick what you buy. Add your price, or leave it empty and households will ask you.",
+      "selected": "{count} selected",
+      "price": "Price",
+      "units": {
+        "KG": "per kg",
+        "ITEM": "per item",
+        "TONNE": "per tonne"
+      }
+    },
+    "create": "Create my shop",
+    "errors": {
+      "name": "Please enter your shop name (at least 2 letters).",
+      "address": "Please enter your shop address (at least 5 letters).",
+      "district": "Please choose your district.",
+      "location": "Please put your shop on the map.",
+      "materials": "Please tick at least one material you buy.",
+      "price": "Please check your prices: numbers only, up to ₹1,00,000.",
+      "check": "Please check the details and try again.",
+      "exists": "You already have a shop. Reload the page to see it."
+    },
+    "notShop": {
+      "title": "This page is for scrap shops",
+      "text": "Only scrap shop and wholesaler accounts can set up a shop.",
+      "goProfile": "Go to My profile"
+    }
   }
 }

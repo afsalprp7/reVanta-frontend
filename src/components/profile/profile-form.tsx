@@ -1,23 +1,24 @@
 "use client";
 
-import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, CircleCheck, Circle, Loader2, MapPinned, Phone } from "lucide-react";
+import { CircleCheck, Circle, MapPinned, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { DistrictSelect } from "@/components/forms/district-select";
+import { FormCard } from "@/components/forms/form-card";
+import { PageLoadError, PageLoading } from "@/components/forms/page-states";
+import { SaveBar, type SaveState } from "@/components/forms/save-bar";
+import { ToggleRow } from "@/components/forms/toggle-row";
+import { LocationPicker } from "@/components/map/location-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUser } from "@/hooks/use-user";
 import { ApiError } from "@/lib/api/client";
 import { PROFILE_QUERY_KEY, profileApi, type MapPoint, type Profile, type ProfileChanges } from "@/lib/api/profile";
-import { isDistrict, KERALA_DISTRICTS } from "@/lib/kerala";
+import { isDistrict } from "@/lib/kerala";
 import { cn } from "@/lib/utils";
-import { LocationPicker } from "./location-picker";
 
 type ErrorKey = "phone" | "network" | "generic";
-
-/** What the save bar at the bottom says. */
-type SaveState = "idle" | "unsaved" | "saved";
 
 /** Same rule as the backend: 10 digits starting with 6-9, optional +91 in front. */
 function isValidPhone(phone: string): boolean {
@@ -31,96 +32,29 @@ function phoneWithoutCode(phone: string | null): string {
 
 /** Loads the profile, then shows the form. */
 export function ProfileForm() {
-  const t = useTranslations("Profile");
   const profile = useQuery({
     queryKey: PROFILE_QUERY_KEY,
     queryFn: ({ signal }) => profileApi.get(signal),
   });
 
   if (profile.isPending) {
-    return (
-      <div className="flex justify-center py-24" role="status" aria-label={t("loading")}>
-        <Loader2 className="size-8 animate-spin text-primary" aria-hidden />
-      </div>
-    );
+    return <PageLoading />;
   }
-
   if (profile.isError) {
-    return (
-      <div className="space-y-4 rounded-2xl border bg-card py-12 text-center">
-        <p role="alert" className="text-sm font-medium text-destructive">
-          {t("errors.loadFailed")}
-        </p>
-        <Button variant="outline" onClick={() => profile.refetch()}>
-          {t("tryAgain")}
-        </Button>
-      </div>
-    );
+    return <PageLoadError onRetry={() => profile.refetch()} />;
   }
 
   return <ProfileFields saved={profile.data.profile} />;
 }
 
-/** A white box with a title, used for each part of the page. */
-function Card({ icon, title, text, children, className }: { icon: ReactNode; title: string; text: string; children: ReactNode; className?: string }) {
-  return (
-    <section className={cn("rounded-2xl border bg-card shadow-sm", className)}>
-      <header className="flex items-start gap-3 border-b px-5 py-4">
-        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">{icon}</span>
-        <div>
-          <h2 className="font-semibold">{title}</h2>
-          <p className="text-sm text-muted-foreground">{text}</p>
-        </div>
-      </header>
-      {children}
-    </section>
-  );
-}
-
-/** Status text + Save button. */
-function SaveBar({ error, saveState, saving }: { error: ErrorKey | null; saveState: SaveState; saving: boolean }) {
-  const t = useTranslations("Profile");
-  return (
-    <div className="flex items-center justify-between gap-4">
-      <div className="min-w-0 text-sm" aria-live="polite">
-        {error ? (
-          <p role="alert" className="font-medium text-destructive">
-            {t(`errors.${error}`)}
-          </p>
-        ) : saveState === "saved" ? (
-          <p className="flex items-center gap-1.5 font-medium text-primary">
-            <Check className="size-4" aria-hidden /> {t("saveBar.saved")}
-          </p>
-        ) : saveState === "unsaved" ? (
-          <p className="flex items-center gap-2 font-medium">
-            <span className="size-2 shrink-0 rounded-full bg-amber-500" aria-hidden /> {t("saveBar.unsaved")}
-          </p>
-        ) : (
-          <p className="text-muted-foreground">{t("saveBar.idle")}</p>
-        )}
-      </div>
-      <Button type="submit" size="lg" className="shrink-0 px-6" disabled={saving}>
-        {saving ? (
-          <>
-            <Loader2 className="animate-spin" aria-hidden /> {t("saving")}
-          </>
-        ) : (
-          t("save")
-        )}
-      </Button>
-    </div>
-  );
-}
-
 /** The form. Starts with what is saved, and keeps its own copy while the user edits. */
 function ProfileFields({ saved }: { saved: Profile }) {
   const t = useTranslations("Profile");
-  const tDistricts = useTranslations("Districts");
+  const tForm = useTranslations("Form");
   const queryClient = useQueryClient();
   const { user } = useUser();
   const phoneId = useId();
   const districtId = useId();
-  const whatsappId = useId();
 
   const [phone, setPhone] = useState(phoneWithoutCode(saved.phone));
   const [whatsapp, setWhatsapp] = useState(saved.whatsappEnabled);
@@ -177,10 +111,18 @@ function ProfileFields({ saved }: { saved: Profile }) {
   // The checklist on the left: what is filled in so far.
   const checklist = [
     { label: t("phone.label"), done: isValidPhone(phone) },
-    { label: t("district.label"), done: district !== "" },
+    { label: tForm("district.label"), done: district !== "" },
     { label: t("location.label"), done: location !== null },
   ];
   const doneCount = checklist.filter((item) => item.done).length;
+
+  // The message shown in the save bar when something is wrong.
+  let errorText: string | null = null;
+  if (error === "phone") {
+    errorText = t("errors.phone");
+  } else if (error) {
+    errorText = tForm(`errors.${error}`);
+  }
   const initial = (user?.name || user?.email || "?").trim().charAt(0).toUpperCase();
 
   return (
@@ -222,7 +164,7 @@ function ProfileFields({ saved }: { saved: Profile }) {
           </section>
 
           {/* Contact details */}
-          <Card icon={<Phone className="size-4" aria-hidden />} title={t("contact.title")} text={t("contact.text")}>
+          <FormCard icon={<Phone className="size-4" aria-hidden />} title={t("contact.title")} text={t("contact.text")}>
             <div className="space-y-5 p-5">
               <div className="space-y-2">
                 <Label htmlFor={phoneId}>{t("phone.label")}</Label>
@@ -247,53 +189,38 @@ function ProfileFields({ saved }: { saved: Profile }) {
                 <p className="text-xs text-muted-foreground">{t("phone.help")}</p>
               </div>
 
-              <label htmlFor={whatsappId} className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border p-3.5">
-                <span>
-                  <span className="block text-sm font-medium">{t("whatsappTitle")}</span>
-                  <span className="block text-xs text-muted-foreground">{t("whatsapp")}</span>
-                </span>
-                <input
-                  id={whatsappId}
-                  type="checkbox"
-                  checked={whatsapp}
-                  onChange={(e) => {
-                    setWhatsapp(e.target.checked);
-                    edited();
-                  }}
-                  className="mt-0.5 size-5 shrink-0 accent-primary"
-                />
-              </label>
+              <ToggleRow
+                title={t("whatsappTitle")}
+                text={t("whatsapp")}
+                checked={whatsapp}
+                onChange={(checked) => {
+                  setWhatsapp(checked);
+                  edited();
+                }}
+              />
 
               <div className="space-y-2">
-                <Label htmlFor={districtId}>{t("district.label")}</Label>
-                <select
+                <Label htmlFor={districtId}>{tForm("district.label")}</Label>
+                <DistrictSelect
                   id={districtId}
                   value={district}
-                  onChange={(e) => {
-                    setDistrict(e.target.value);
+                  onChange={(value) => {
+                    setDistrict(value);
                     edited();
                   }}
-                  className="h-10 w-full rounded-lg border bg-background px-3 text-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                >
-                  <option value="">{t("district.choose")}</option>
-                  {KERALA_DISTRICTS.map((name) => (
-                    <option key={name} value={name}>
-                      {tDistricts(name)}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
             </div>
-          </Card>
+          </FormCard>
 
           {/* Save (desktop only; phones use the bar at the bottom of the screen) */}
           <div className="hidden rounded-2xl border bg-card p-4 shadow-sm lg:block">
-            <SaveBar error={error} saveState={saveState} saving={save.isPending} />
+            <SaveBar errorText={errorText} saveState={saveState} saving={save.isPending} />
           </div>
         </div>
 
         {/* ---------- Right column: the big map ---------- */}
-        <Card icon={<MapPinned className="size-4" aria-hidden />} title={t("location.label")} text={t("location.help")} className="overflow-hidden">
+        <FormCard icon={<MapPinned className="size-4" aria-hidden />} title={t("location.label")} text={t("location.help")} className="overflow-hidden">
           <LocationPicker
             point={location}
             placeName={placeName}
@@ -303,12 +230,12 @@ function ProfileFields({ saved }: { saved: Profile }) {
               edited();
             }}
           />
-        </Card>
+        </FormCard>
       </div>
 
       {/* ---------- Save bar for phones: stays at the bottom of the screen ---------- */}
       <div className="sticky bottom-0 z-10 mt-6 -mx-4 border-t bg-background/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5 sm:shadow-lg lg:hidden">
-        <SaveBar error={error} saveState={saveState} saving={save.isPending} />
+        <SaveBar errorText={errorText} saveState={saveState} saving={save.isPending} />
       </div>
     </form>
   );
